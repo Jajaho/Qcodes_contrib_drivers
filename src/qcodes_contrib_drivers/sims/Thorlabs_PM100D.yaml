@@ -1,0 +1,95 @@
+# PyVISA-sim model of the Thorlabs PM100D. The defaults are the settings and readings of a
+# PM100D (firmware 2.8.1) with an S155C sensor, without light.
+spec: "1.1"
+
+devices:
+  pm100d:
+    eom:
+      USB INSTR:
+        q: "\n"
+        r: "\n"
+    error: ERROR
+    dialogues:
+      - q: "*IDN?"
+        r: "Thorlabs,PM100D,P0000000,2.8.1"
+      - q: "SYST:ERR?"
+        r: "+0,\"No error\""
+      - q: "STAT:OPER?"
+        r: "564"
+      - q: "MEAS:POW?"
+        r: "1.22970589E-09"
+      - q: "MEAS:CURR?"
+        r: "1.78387971E-10"
+      - q: "MEAS:FREQ?"
+        r: "4.147141E+00"
+      - q: "SENS:CURR:RANG:UPP?"
+        r: "5.500000E-08"
+      - q: "SENS:CORR:COLL:ZERO:MAGN?"
+        r: "0.000000E+00"
+    properties:
+      oper_ptr:
+        default: 0
+        setter:
+          q: "STAT:OPER:PTR {}"
+      oper_ntr:
+        default: 0
+        setter:
+          q: "STAT:OPER:NTR {}"
+      averaging:
+        default: 7
+        getter:
+          q: "SENS:AVER:COUN?"
+          r: "{}"
+        setter:
+          q: "SENS:AVER:COUN {}"
+        specs:
+          type: int
+      wavelength:
+        default: 1550.0
+        getter:
+          q: "SENS:CORR:WAV?"
+          r: "{}"
+        setter:
+          q: "SENS:CORR:WAV {}"
+        specs:
+          type: float
+      attenuation:
+        default: 0.0
+        getter:
+          q: "SENS:CORR?"
+          r: "{}"
+        setter:
+          q: "SENS:CORR {}"
+        specs:
+          type: float
+      power_range:
+        default: 4.301737e-7
+        getter:
+          q: "SENS:POW:RANG:UPP?"
+          r: "{}"
+        setter:
+          q: "SENS:POW:RANG:UPP {}"
+        specs:
+          type: float
+      auto_range:
+        default: 1
+        getter:
+          q: "SENS:POW:RANG:AUTO?"
+          r: "{}"
+        setter:
+          q: "SENS:POW:RANG:AUTO {}"
+        specs:
+          type: int
+      beam_diameter:
+        default: 1.0
+        getter:
+          q: "SENS:CORR:BEAM?"
+          r: "{}"
+        setter:
+          q: "SENS:CORR:BEAM {}"
+        specs:
+          type: float
+
+resources:
+  USB0::0x1313::0x8078::P0000000::INSTR:
+    device: pm100d
